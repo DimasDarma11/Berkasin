@@ -34,4 +34,29 @@ export default defineConfig({
       }
     })
   ],
+  
+  // Tauri expects a fixed port, fail if not available
+  server: {
+    port: 5173,
+    strictPort: true,
+  },
+  
+  // Build configuration for Tauri
+  build: {
+    // Tauri uses Chromium on Windows/Linux and Safari on macOS
+    target: process.env.TAURI_PLATFORM == 'windows' ? 'chrome105' : 'safari13',
+    // Don't minify for debug builds
+    minify: !process.env.TAURI_DEBUG ? 'esbuild' : false,
+    // Produce sourcemaps for debug builds
+    sourcemap: !!process.env.TAURI_DEBUG,
+    rollupOptions: {
+      external: [
+        '@tauri-apps/api',
+        '@tauri-apps/api/event',
+        '@tauri-apps/plugin-fs',
+        '@tauri-apps/plugin-dialog',
+        '@tauri-apps/plugin-shell',
+      ]
+    }
+  },
 })
