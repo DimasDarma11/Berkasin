@@ -76,11 +76,11 @@
 
 <div class="max-w-5xl mx-auto px-6 py-6">
   <div class="max-w-3xl mb-6">
-    <h1 class="text-4xl md:text-5xl font-semibold tracking-tight text-foreground mb-3 leading-[1.1]">
+    <h1 class="text-4xl md:text-5xl font-semibold tracking-tight text-gray-900 dark:text-gray-100 mb-3 leading-[1.1]">
       Kelola berkas dengan mudah
     </h1>
-    <p class="text-base text-muted-foreground leading-relaxed">
-      Kompres, ubah format, dan kelola file — semua di browser. Privasi terjamin, tanpa server.
+    <p class="text-base text-gray-600 dark:text-gray-400 leading-relaxed">
+      Kompres, ubah format, dan kelola file - semua di browser. Privasi terjamin, tanpa server.
     </p>
   </div>
 
@@ -91,7 +91,7 @@
         <span class="animate-pulse-slow absolute inline-flex h-full w-full rounded-full bg-primary opacity-40"></span>
         <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary"></span>
       </span>
-      <span class="text-xs font-mono uppercase tracking-wider text-muted-foreground">Tools Tersedia</span>
+      <span class="text-xs font-mono uppercase tracking-wider text-gray-500 dark:text-gray-400">Tools Tersedia</span>
     </div>
     
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -100,10 +100,10 @@
           <a
             href={tool.path}
             use:link
-            class="group relative bg-card border border-border rounded-xl p-6 hover:border-primary/50 transition-all duration-300 hover:shadow-lg"
+            class="group relative bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-6 hover:border-primary/50 transition-all duration-300 hover:shadow-lg"
           >
             <div class="flex items-start gap-4">
-              <div class="mt-0.5 text-muted-foreground group-hover:text-primary transition-colors duration-300">
+              <div class="mt-0.5 text-gray-500 dark:text-gray-400 group-hover:text-primary transition-colors duration-300">
                 <svg 
                   class="w-6 h-6" 
                   fill="none" 
@@ -117,10 +117,10 @@
                 </svg>
               </div>
               <div class="flex-1 min-w-0">
-                <h3 class="text-base font-semibold text-foreground mb-1.5 group-hover:text-primary transition-colors duration-300">
+                <h3 class="text-base font-semibold text-gray-900 dark:text-gray-100 mb-1.5 group-hover:text-primary transition-colors duration-300">
                   {tool.name}
                 </h3>
-                <p class="text-sm text-muted-foreground leading-relaxed">
+                <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
                   {tool.description}
                 </p>
               </div>
@@ -133,10 +133,10 @@
           </a>
         {:else}
           <div 
-            class="relative bg-card border border-border rounded-xl p-6 opacity-40"
+            class="relative bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-6 opacity-40"
           >
             <div class="flex items-start gap-4">
-              <div class="mt-0.5 text-muted-foreground">
+              <div class="mt-0.5 text-gray-500 dark:text-gray-400">
                 <svg 
                   class="w-6 h-6" 
                   fill="none" 
@@ -151,12 +151,12 @@
               </div>
               <div class="flex-1 min-w-0">
                 <div class="flex items-baseline gap-2 mb-1.5">
-                  <h3 class="text-base font-semibold text-foreground">
+                  <h3 class="text-base font-semibold text-gray-900 dark:text-gray-100">
                     {tool.name}
                   </h3>
-                  <span class="text-xs font-mono text-muted-foreground">Segera</span>
+                  <span class="text-xs font-mono text-gray-500 dark:text-gray-400">Segera</span>
                 </div>
-                <p class="text-sm text-muted-foreground leading-relaxed">
+                <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
                   {tool.description}
                 </p>
               </div>
@@ -174,8 +174,8 @@
         <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/>
       </svg>
       <div>
-        <h2 class="text-sm font-semibold text-foreground mb-0.5">Privasi & Keamanan</h2>
-        <p class="text-sm text-muted-foreground leading-relaxed">
+        <h2 class="text-sm font-semibold text-gray-900 dark:text-gray-100 mb-0.5">Privasi & Keamanan</h2>
+        <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
           Semua proses dilakukan di browser Anda. File tidak pernah diunggah ke server manapun. 
           Cepat, aman, dan sepenuhnya gratis.
         </p>

@@ -2,16 +2,18 @@
   import { link } from 'svelte-spa-router';
   import FileInput from '../lib/components/FileInput.svelte';
   import BackgroundColorSelector from '../lib/components/BackgroundColorSelector.svelte';
-  import { removeImageBackground, type RemoveBackgroundResult, type RemovalProgress } from '../lib/utils/backgroundRemover';
+  import MaskBrushEditor from '../lib/components/MaskBrushEditor.svelte';
+  import { removeBackgroundModnet, type ModnetProgress } from '../lib/utils/modnetRemover';
 
   let selectedFile: File | null = null;
   let backgroundColor = 'transparent';
   let isProcessing = false;
-  let progress: RemovalProgress = {
-    stage: 'preparing',
+  let progress: ModnetProgress = {
+    stage: 'processing',
     message: '',
   };
-  let removedBlob: Blob | null = null; // Transparent background result
+  let initialRemovedBlob: Blob | null = null;
+  let removedBlob: Blob | null = null; // Transparent background result (including manual edits)
   let previewUrl: string = '';
   let error = '';
 
@@ -36,22 +38,22 @@
   async function processRemoval(file: File) {
     isProcessing = true;
     progress = {
-      stage: 'preparing',
+      stage: 'processing',
       message: 'Mempersiapkan...',
     };
     error = '';
+    initialRemovedBlob = null;
     removedBlob = null;
     
     try {
-      // Remove background dengan transparent output
-      const result = await removeImageBackground(
+      const result = await removeBackgroundModnet(
         file,
-        { backgroundColor: 'transparent', quality: 0.95 },
         (p) => {
           progress = p;
         }
       );
       
+      initialRemovedBlob = result.blob;
       removedBlob = result.blob;
       
       console.log('Background removed:', {
@@ -120,6 +122,7 @@
     if (previewUrl) URL.revokeObjectURL(previewUrl);
     selectedFile = null;
     previewUrl = '';
+    initialRemovedBlob = null;
     removedBlob = null;
     backgroundColor = 'transparent';
     error = '';
@@ -238,23 +241,21 @@
             </button>
           </div>
 
-          <!-- Preview dengan background color live -->
+          <!-- Preview & Manual Brush Editor -->
           <div>
             <label class="block text-sm font-semibold text-foreground mb-2">
               Preview Hasil
             </label>
-            <div 
-              class="aspect-video border-2 border-border rounded-lg overflow-hidden relative"
-              style="background-color: {backgroundColor === 'transparent' ? 'transparent' : backgroundColor}; {backgroundColor === 'transparent' ? 'background-image: repeating-linear-gradient(45deg, #f9fafb 0, #f9fafb 10px, #f3f4f6 10px, #f3f4f6 20px);' : ''}"
-            >
-              <img 
-                src={previewUrl} 
-                alt="Result" 
-                class="w-full h-full object-contain"
+            {#if selectedFile && initialRemovedBlob}
+              <MaskBrushEditor
+                originalFile={selectedFile}
+                initialBlob={initialRemovedBlob}
+                {backgroundColor}
+                onUpdate={(newBlob) => (removedBlob = newBlob)}
               />
-            </div>
+            {/if}
             <div class="flex items-center justify-between text-xs text-muted-foreground mt-1">
-              <span>💡 Ganti warna background di bawah</span>
+              <span>💡 Coret area sisa untuk menghapus, atau ganti warna background di bawah</span>
               {#if removedBlob}
                 <span>{formatFileSize(removedBlob.size)}</span>
               {/if}

@@ -31,3 +31,7 @@ workbox-*.js
 # Test
 coverage
 .vitest
+
+# Vercel
+.vercel
+.env*.local
