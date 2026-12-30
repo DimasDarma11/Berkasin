@@ -7,15 +7,6 @@ license = "MIT"
 repository = "https://github.com/yourusername/berkasin"
 edition = "2021"
 
-[lib]
-# Disable lib target, we only use binary (main.rs)
-name = "berkasin_lib"
-crate-type = ["staticlib", "cdylib", "rlib"]
-
-[[bin]]
-name = "berkasin"
-path = "src/main.rs"
-
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
 
